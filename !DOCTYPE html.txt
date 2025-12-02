@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Early Retirement Roadmap | 18 to 35</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Warm Professional -->
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfbf9; /* Warm neutral background */
+            color: #1f2937;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+        }
+        
+        /* Chart Container Styling - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Constrain width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh; /* Responsive base height */
+            max-height: 400px; /* Hard limit */
+        }
+        
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .card-pillar:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #059669;
+            cursor: pointer;
+            margin-top: -8px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 2px;
+        }
+
+        /* Floating Explainer Widget */
+        #explainer-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 350px;
+        }
+        
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-emerald-700">FIRE<span class="text-gray-800 font-light">Launchpad</span></span>
+                </div>
+                <div class="hidden sm:flex items-center space-x-8">
+                    <a href="#intro" class="text-gray-600 hover:text-emerald-600 transition">Concept</a>
+                    <a href="#calculator" class="text-gray-600 hover:text-emerald-600 transition">The Math</a>
+                    <a href="#strategy" class="text-gray-600 hover:text-emerald-600 transition">Strategy</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-emerald-600 transition">Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-[#f0fdf4] border-b border-gray-100" id="intro">
+        <div class="max-w-4xl mx-auto px-4 py-16 sm:py-24 text-center">
+            <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+                Retire in Your 30s? <br/><span class="text-emerald-600">It's Just Math.</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Based on the principles of the <strong>Financial Independence, Retire Early (FIRE)</strong> movement, this interactive guide breaks down how an 18-year-old can achieve freedom in 15-20 years. The secret isn't winning the lottery—it's <strong>Gap Management</strong> and <strong>Compound Interest</strong>.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})" class="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition shadow-lg">
+                    Run Your Numbers
+                </button>
+                <button onclick="document.getElementById('strategy').scrollIntoView({behavior: 'smooth'})" class="bg-white text-emerald-700 border border-emerald-200 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition">
+                    See the Strategy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: The Cost of Waiting (Chart.js) -->
+    <section class="max-w-5xl mx-auto px-4 py-16">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Your Unfair Advantage: Time</h2>
+            <p class="text-gray-600 leading-relaxed">
+                The most critical insight from the report is the power of starting at 18. Every dollar you invest now is worth exponentially more than a dollar invested at 30. The chart below simulates investing <strong>$500/month</strong> into a standard S&P 500 index fund (avg 8% return). Observe the massive gap created simply by starting early.
+            </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold text-gray-700">Portfolio Growth: Starting at 18 vs. 25</h3>
+                <div class="text-sm text-gray-500">Assumed Return: 8% Annual</div>
+            </div>
+            
+            <!-- Chart Container -->
+            <div class="chart-container">
+                <canvas id="compoundChart"></canvas>
+            </div>
+            
+            <div class="mt-4 p-4 bg-gray-50 rounded-lg border-l-4 border-emerald-500">
+                <p class="text-sm text-gray-700">
+                    <strong>Key Insight:</strong> By age 40, the person who started at 18 has nearly <strong>double</strong> the wealth of the person who waited just 7 years, despite only contributing slightly more capital. This is the "Eighth Wonder of the World."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Math of FIRE (Calculator) -->
+    <section id="calculator" class="bg-gray-900 text-white py-16">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-emerald-400">The Golden Ratio: Savings Rate</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        To retire in your 30s, realistic math dictates you cannot follow the standard advice of saving 10%. The report highlights that your <strong>Time to Retirement</strong> depends almost entirely on your <strong>Savings Rate</strong> (percentage of net income saved).
+                    </p>
+                    <p class="text-gray-400 text-sm mb-8">
+                        Use the sliders to adjust your lifestyle. Notice how increasing your savings rate drastically cuts down the years needed to work.
+                    </p>
+                    
+                    <!-- Calculator Inputs -->
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-medium text-gray-300">Annual Take-Home Pay</label>
+                                <span id="incomeDisplay" class="font-bold text-emerald-400">$40,000</span>
+                            </div>
+                            <input type="range" min="20000" max="150000" step="1000" value="40000" id="incomeInput" class="w-full">
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-medium text-gray-300">Annual Spending</label>
+                                <span id="spendingDisplay" class="font-bold text-rose-400">$20,000</span>
+                            </div>
+                            <input type="range" min="10000" max="100000" step="1000" value="20000" id="spendingInput" class="w-full">
+                            <p class="text-xs text-gray-500 mt-1">Keep spending low (live with parents, roommates) to boost rate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator Output -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 shadow-2xl">
+                    <div class="text-center mb-6">
+                        <div class="text-sm text-gray-400 uppercase tracking-widest mb-1">Savings Rate</div>
+                        <div id="savingsRateDisplay" class="text-5xl font-bold text-white mb-2">50%</div>
+                        <div class="h-2 w-full bg-gray-700 rounded-full overflow-hidden">
+                            <div id="rateBar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-700 p-4 rounded-lg text-center">
+                            <div class="text-xs text-gray-400">Annual Savings</div>
+                            <div id="annualSavingsDisplay" class="text-xl font-bold text-emerald-300">$20,000</div>
+                        </div>
+                        <div class="bg-gray-700 p-4 rounded-lg text-center">
+                            <div class="text-xs text-gray-400">Target Portfolio (25x)</div>
+                            <div id="fiNumberDisplay" class="text-xl font-bold text-blue-300">$500,000</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center border-t border-gray-700 pt-6">
+                        <div class="text-sm text-gray-400 mb-1">Estimated Time to Freedom</div>
+                        <div id="yearsDisplay" class="text-4xl font-bold text-white">16.6 Years</div>
+                        <div id="ageDisplay" class="text-emerald-400 font-medium mt-2">Retire at Age 34</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Three Pillars (Tabs/Cards) - VISUAL CLEANUP APPLIED HERE -->
+    <section id="strategy" class="max-w-6xl mx-auto px-4 py-20 bg-[#f8fafc]">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">The Strategic Framework</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                The report breaks down the execution into three controllable pillars. To retire in your 30s, you must optimize all three simultaneously.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Pillar 1: Income (Indigo Theme) -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl border-t-4 border-indigo-500 card-pillar transition duration-300 flex flex-col justify-between">
+                <div class="flex-grow">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mb-4 text-indigo-600 text-3xl font-bold shadow-md">
+                        &#x25B2; <!-- Upwards Triangle Icon -->
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-3">Maximize Income</h3>
+                    <p class="text-gray-600 text-base mb-6 leading-normal">
+                        Your highest leverage is your earning potential. Focus on high-value skills and rapid salary growth.
+                    </p>
+                    
+                    <ul class="space-y-3 text-sm font-medium text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Skill Acquisition:</strong> Target high-ROI skills (Tech, Sales, Trades) with short training cycles.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Job Hopping:</strong> Aggressively seek 20%+ raises by moving companies every 2-3 years early on.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Side Hustles:</strong> Use 100% of any extra income immediately for investing, not spending.</p>
+                        </li>
+                    </ul>
+                </div>
+                <button onclick="generateIdea('income')" class="w-full mt-6 bg-indigo-600 text-white px-4 py-3 rounded-xl text-base font-semibold hover:bg-indigo-700 transition shadow-lg">
+                    ✨ Brainstorm Side Hustle Ideas
+                </button>
+            </div>
+
+            <!-- Pillar 2: Spending (Red/Rose Theme) -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl border-t-4 border-rose-500 card-pillar transition duration-300 flex flex-col justify-between">
+                <div class="flex-grow">
+                    <div class="w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center mb-4 text-rose-600 text-3xl font-bold shadow-md">
+                        &#x25BC; <!-- Downwards Triangle Icon -->
+                    </div>
+                    <h3 class="text-2xl font-bold text-rose-800 mb-3">Minimize Structural Costs</h3>
+                    <p class="text-gray-600 text-base mb-6 leading-normal">
+                        Your annual spending determines your "FI Number." Keep the "Big Three" expenses low.
+                    </p>
+                    <ul class="space-y-3 text-sm font-medium text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-rose-500 text-lg mr-2">&bull;</span>
+                            <p><strong>House Hacking:</strong> Eliminate housing costs through strategic living (parents, roommates, renting out).</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-rose-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Used Cars:</strong> Buy reliable used cars for cash. Car payments are a wealth-killing drag.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-rose-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Avoid Lifestyle Creep:</strong> When you get a raise, maintain your old spending level and invest the difference.</p>
+                        </li>
+                    </ul>
+                </div>
+                <button onclick="generateIdea('spending')" class="w-full mt-6 bg-rose-600 text-white px-4 py-3 rounded-xl text-base font-semibold hover:bg-rose-700 transition shadow-lg">
+                    ✨ Find Extreme Cost Cuts
+                </button>
+            </div>
+
+            <!-- Pillar 3: Investing (Emerald Theme) -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl border-t-4 border-emerald-500 card-pillar transition duration-300 flex flex-col justify-between">
+                <div class="flex-grow">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mb-4 text-emerald-600 text-3xl font-bold shadow-md">
+                        &#x21BB; <!-- Clockwise Open Circle Arrow / Loop -->
+                    </div>
+                    <h3 class="text-2xl font-bold text-emerald-800 mb-3">Automate Investing</h3>
+                    <p class="text-gray-600 text-base mb-6 leading-normal">
+                        Remove emotion. The goal is maximum market exposure with minimum effort and fees.
+                    </p>
+                    <ul class="space-y-3 text-sm font-medium text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Roth IRA:</strong> Max out this account first ($7,000/yr). Tax-free growth is the ultimate advantage.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 text-lg mr-2">&bull;</span>
+                            <p><strong>Index Funds:</strong> Stick to low-cost, broad market funds (e.g., VTSAX, VOO). Complexity costs money.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 text-lg mr-2">&bull;</span>
+                            <p><strong>DCA:</strong> Dollar Cost Average. Automate deposits every paycheck. Never try to "time the market."</p>
+                        </li>
+                    </ul>
+                </div>
+                <!-- No Gemini button needed here as this is rules-based strategy -->
+                <a href="#portfolio" class="w-full mt-6 bg-emerald-600 text-white px-4 py-3 rounded-xl text-base font-semibold hover:bg-emerald-700 transition shadow-lg text-center">
+                    See Portfolio Allocation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gemini Idea Generator Modal -->
+    <div id="ideaModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 p-4" onclick="closeModal('ideaModal')">
+        <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-start mb-4">
+                <h3 id="ideaModalTitle" class="text-2xl font-bold text-emerald-700"></h3>
+                <button onclick="closeModal('ideaModal')" class="text-gray-400 hover:text-gray-600">&times;</button>
+            </div>
+            <div id="ideaModalContent" class="text-gray-700 space-y-4">
+                <div id="ideaLoading" class="flex items-center space-x-2 hidden">
+                    <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-emerald-500"></div>
+                    <span class="text-sm">Brainstorming...</span>
+                </div>
+                <div id="ideaResults" class="markdown-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: The Simple Portfolio (Plotly) -->
+    <section id="portfolio" class="bg-[#f8fafc] border-y border-gray-200 py-16">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Chart Container -->
+            <div class="bg-white p-4 rounded-xl shadow-sm h-96 flex items-center justify-center">
+                 <!-- Use a dedicated container for Plotly to manage responsiveness -->
+                <div id="allocationChart" style="width:100%; height:100%;"></div>
+            </div>
+
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">The "Set It & Forget It" Portfolio</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    You don't need a degree in finance. The report recommends a <strong>"Three-Fund Portfolio"</strong> or even a single <strong>Total Stock Market Index Fund</strong> for those under 30. This ensures maximum growth potential while minimizing fees.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div class="w-4 h-4 rounded-full bg-[#1e40af] mr-3"></div>
+                        <div>
+                            <span class="font-bold text-gray-800">Total US Stock Market (80%)</span>
+                            <p class="text-xs text-gray-500">Maximum growth. Owns every public company in America.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div class="w-4 h-4 rounded-full bg-[#3b82f6] mr-3"></div>
+                        <div>
+                            <span class="font-bold text-gray-800">International Stocks (15%)</span>
+                            <p class="text-xs text-gray-500">Global diversification. Exposure to emerging markets.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div class="w-4 h-4 rounded-full bg-[#93c5fd] mr-3"></div>
+                        <div>
+                            <span class="font-bold text-gray-800">Bonds/Cash (5%)</span>
+                            <p class="text-xs text-gray-500">Stability. Keep an emergency fund (3-6 months expenses).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: The Action Checklist -->
+    <section class="max-w-4xl mx-auto px-4 py-20">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-10">Your Immediate Roadmap (Age 18-19)</h2>
+        
+        <div class="space-y-3">
+            <!-- Checklist Item 1 -->
+            <div class="group flex items-center p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-emerald-500 transition" onclick="toggleCheck(this)">
+                <div class="flex-shrink-0 w-6 h-6 border-2 border-gray-300 rounded-full mr-4 flex items-center justify-center group-hover:border-emerald-500 check-circle">
+                    <span class="text-emerald-500 opacity-0 transition text-sm font-bold">&#10003;</span>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 group-hover:text-emerald-700">Open a High-Yield Savings Account</h4>
+                    <p class="text-sm text-gray-500">Don't let your cash sit in a checking account earning 0.01%.</p>
+                </div>
+            </div>
+
+            <!-- Checklist Item 2 -->
+            <div class="group flex items-center p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-emerald-500 transition" onclick="toggleCheck(this)">
+                <div class="flex-shrink-0 w-6 h-6 border-2 border-gray-300 rounded-full mr-4 flex items-center justify-center group-hover:border-emerald-500 check-circle">
+                    <span class="text-emerald-500 opacity-0 transition text-sm font-bold">&#10003;</span>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 group-hover:text-emerald-700">Open a Roth IRA</h4>
+                    <p class="text-sm text-gray-500">Use a provider like Vanguard, Fidelity, or Schwab. Deposit your first $50.</p>
+                </div>
+            </div>
+
+            <!-- Checklist Item 3 -->
+            <div class="group flex items-center p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-emerald-500 transition" onclick="toggleCheck(this)">
+                <div class="flex-shrink-0 w-6 h-6 border-2 border-gray-300 rounded-full mr-4 flex items-center justify-center group-hover:border-emerald-500 check-circle">
+                    <span class="text-emerald-500 opacity-0 transition text-sm font-bold">&#10003;</span>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 group-hover:text-emerald-700">Audit Your Subscriptions</h4>
+                    <p class="text-sm text-gray-500">Cancel anything you haven't used in 30 days. Invest the difference.</p>
+                </div>
+            </div>
+
+            <!-- Checklist Item 4 -->
+            <div class="group flex items-center p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-emerald-500 transition" onclick="toggleCheck(this)">
+                <div class="flex-shrink-0 w-6 h-6 border-2 border-gray-300 rounded-full mr-4 flex items-center justify-center group-hover:border-emerald-500 check-circle">
+                    <span class="text-emerald-500 opacity-0 transition text-sm font-bold">&#10003;</span>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 group-hover:text-emerald-700">Calculate Your Net Worth</h4>
+                    <p class="text-sm text-gray-500">Assets - Liabilities. Even if it's negative (student loans), face the number.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <p class="text-gray-500 italic text-sm">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <p>Simulation based on general FIRE principles. Not financial advice.</p>
+        <p>&copy; 2023 FIRE Launchpad Guide.</p>
+    </footer>
+
+    <!-- Floating Terminology Explainer Widget -->
+    <div id="explainer-widget">
+        <button onclick="toggleExplainer()" class="bg-emerald-600 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-emerald-700 transition mb-3">
+            <span class="text-xl">?</span>
+        </button>
+        <div id="explainerCard" class="bg-white p-4 rounded-xl shadow-xl border border-gray-200 hidden">
+            <h4 class="font-bold mb-3 text-gray-800 text-md">✨ Financial Explainer</h4>
+            <input type="text" id="explainerInput" placeholder="e.g., What is DCA?" class="w-full p-2 border border-gray-300 rounded-lg text-sm mb-3">
+            <button onclick="explainTerm()" id="explainerButton" class="w-full bg-blue-500 text-white p-2 rounded-lg text-sm font-semibold hover:bg-blue-600 transition">
+                Search & Explain
+            </button>
+            <div id="explainerLoading" class="hidden text-center mt-3">
+                <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-500 inline-block"></div>
+            </div>
+            <div id="explainerOutput" class="text-sm mt-3 pt-3 border-t border-gray-100 max-h-40 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- GEMINI API SETUP ---
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+        const API_KEY = ""; // Canvas will provide this dynamically
+
+        // --- COMMON UI FUNCTIONS ---
+        function showModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+        
+        function toggleLoading(elementId, show) {
+            const loadingElement = document.getElementById(elementId);
+            if (show) {
+                loadingElement.classList.remove('hidden');
+            } else {
+                loadingElement.classList.add('hidden');
+            }
+        }
+
+        // --- GEMINI API CALL WITH BACKOFF ---
+        async function callGemini(payload, maxRetries = 3) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(`${API_URL}?key=${API_KEY}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        return await response.json();
+                    } else if (response.status === 429 && i < maxRetries - 1) {
+                        // Exponential backoff for rate limiting
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        const errorData = await response.json();
+                        throw new Error(`API Error: ${response.status} - ${errorData.error.message}`);
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        console.error("Gemini API call failed after multiple retries:", error);
+                        throw new Error("Failed to connect to the AI model. Please try again.");
+                    }
+                }
+            }
+        }
+
+        // --- FEATURE 1: IDEA GENERATOR ---
+        window.generateIdea = async function(type) {
+            const modal = document.getElementById('ideaModal');
+            const title = document.getElementById('ideaModalTitle');
+            const results = document.getElementById('ideaResults');
+            
+            showModal('ideaModal');
+            toggleLoading('ideaLoading', true);
+            results.innerHTML = '';
+            
+            let systemPrompt = "";
+            let userQuery = "";
+            
+            if (type === 'income') {
+                title.innerText = "5 High-ROI Side Hustle Ideas";
+                systemPrompt = "You are a savvy business strategist. Provide 5 realistic, low-cost, high-potential side hustle ideas suitable for an 18-year-old focused on FIRE. Output the results as a numbered Markdown list.";
+                userQuery = "Generate 5 side hustle ideas for a young person who needs to maximize income to invest aggressively.";
+            } else {
+                title.innerText = "5 Extreme Cost-Cutting Strategies";
+                systemPrompt = "You are an expert in lean living and extreme budgeting. Provide 5 aggressive, practical, and legal cost-cutting strategies focused on the 'Big Three' expenses (Housing, Transport, Food) for a young FIRE enthusiast. Output the results as a numbered Markdown list.";
+                userQuery = "Generate 5 extreme cost-cutting strategies for the Big Three to maximize savings rate.";
+            }
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await callGemini(payload);
+                const text = response.candidates?.[0]?.content?.parts?.[0]?.text || "No ideas generated. Try again.";
+                
+                // Simple markdown to HTML conversion for presentation
+                const htmlText = text
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-indigo-600">$1</strong>') // Bold in blue
+                    .replace(/\n\n/g, '<br/>') // Paragraph breaks
+                    .replace(/(\d+\.)\s(.*?)\n/gs, '<p class="font-semibold text-gray-900 mt-2">$1 $2</p>'); // Numbered list items
+
+                results.innerHTML = htmlText;
+
+            } catch (error) {
+                results.innerHTML = `<p class="text-red-500">${error.message}</p>`;
+            } finally {
+                toggleLoading('ideaLoading', false);
+            }
+        };
+
+        // --- FEATURE 2: TERMINOLOGY EXPLAINER ---
+        function toggleExplainer() {
+            document.getElementById('explainerCard').classList.toggle('hidden');
+        }
+
+        window.explainTerm = async function() {
+            const input = document.getElementById('explainerInput').value.trim();
+            const output = document.getElementById('explainerOutput');
+            const button = document.getElementById('explainerButton');
+
+            if (!input) {
+                output.innerHTML = "<p class='text-red-500'>Please enter a term to explain.</p>";
+                return;
+            }
+
+            button.disabled = true;
+            toggleLoading('explainerLoading', true);
+            output.innerHTML = '';
+
+            const systemPrompt = "You are a friendly, concise financial tutor. Explain the requested financial concept clearly and simply, focusing on its relevance to a young, early-retirement-focused investor (FIRE). Keep the response under 100 words.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: `Explain the financial concept: ${input}` }] }],
+                tools: [{ "google_search": {} }], // MANDATORY: Use grounding for accuracy
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await callGemini(payload);
+                const candidate = response.candidates?.[0];
+                const text = candidate?.content?.parts?.[0]?.text || "Could not find a clear explanation.";
+                
+                let sourcesHtml = '';
+                const groundingMetadata = candidate?.groundingMetadata;
+
+                if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                    const sources = groundingMetadata.groundingAttributions
+                        .map(attribution => ({
+                            uri: attribution.web?.uri,
+                            title: attribution.web?.title,
+                        }))
+                        .filter(source => source.uri && source.title);
+
+                    if (sources.length > 0) {
+                        sourcesHtml = '<p class="text-xs text-gray-400 mt-2">Source: ' + sources[0].title + '</p>';
+                    }
+                }
+                
+                output.innerHTML = `<p>${text}</p>${sourcesHtml}`;
+
+            } catch (error) {
+                output.innerHTML = `<p class="text-red-500">${error.message}</p>`;
+            } finally {
+                button.disabled = false;
+                toggleLoading('explainerLoading', false);
+            }
+        };
+
+
+        // --- REPORT LOGIC (Unchanged) ---
+        const reportData = {
+            investmentReturn: 0.07, 
+            safeWithdrawalRate: 0.04, 
+            startAge: 18,
+            portfolioAlloc: {
+                labels: ['US Total Stock Market', 'International Stocks', 'Bonds/Cash'],
+                values: [80, 15, 5],
+                colors: ['#1e40af', '#3b82f6', '#93c5fd']
+            }
+        };
+
+        // --- CHART.JS: COMPOUND INTEREST COMPARISON ---
+        function initCompoundChart() {
+            const ctx = document.getElementById('compoundChart').getContext('2d');
+            
+            // Generate data points
+            const years = Array.from({length: 23}, (_, i) => 18 + i); // Ages 18 to 40
+            const monthlyContribution = 500;
+            const annualReturn = 0.08;
+
+            // Scenario 1: Start at 18
+            const dataStart18 = years.map(age => {
+                const n = age - 18;
+                let total = 0;
+                let months = n * 12;
+                let monthlyRate = annualReturn / 12;
+                if (n === 0) return 0;
+                return (monthlyContribution * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate).toFixed(0);
+            });
+
+            // Scenario 2: Start at 25 (Zeros until age 25)
+            const dataStart25 = years.map(age => {
+                if (age < 25) return null;
+                const n = age - 25;
+                let months = n * 12;
+                let monthlyRate = annualReturn / 12;
+                if (n === 0) return 0;
+                return (monthlyContribution * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate).toFixed(0);
+            });
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years.map(y => `Age ${y}`),
+                    datasets: [
+                        {
+                            label: 'Starting at 18',
+                            data: dataStart18,
+                            borderColor: '#059669', // Emerald 600
+                            backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Starting at 25',
+                            data: dataStart25,
+                            borderColor: '#f59e0b', // Amber 500
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) label += ': ';
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumSignificantDigits: 3 }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- PLOTLY.JS: ASSET ALLOCATION ---
+        function initAllocationChart() {
+            const data = [{
+                values: reportData.portfolioAlloc.values,
+                labels: reportData.portfolioAlloc.labels,
+                type: 'pie', // Using pie for better donut rendering with hole option
+                hole: .6,
+                marker: {
+                    colors: reportData.portfolioAlloc.colors
+                },
+                textinfo: 'label+percent',
+                textposition: 'outside',
+                automargin: true
+            }];
+
+            const layout = {
+                showlegend: false,
+                margin: { t: 20, b: 20, l: 20, r: 20 },
+                font: { family: 'Inter, sans-serif' },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)'
+            };
+
+            Plotly.newPlot('allocationChart', data, layout, {displayModeBar: false, responsive: true});
+        }
+
+        // --- DOM LOGIC: CALCULATOR ---
+        const incomeInput = document.getElementById('incomeInput');
+        const spendingInput = document.getElementById('spendingInput');
+        
+        function updateCalculator() {
+            let income = parseInt(incomeInput.value);
+            let spending = parseInt(spendingInput.value);
+
+            // Logic Check: Spending cannot exceed income
+            if (spending >= income) {
+                spending = income - 1000;
+                spendingInput.value = spending;
+            }
+
+            const savings = income - spending;
+            const savingsRate = (savings / income) * 100;
+            const fiNumber = spending * 25; // The 4% Rule inverse
+            
+            const r_annual = 0.06; // Conservative real return
+            const r_monthly = r_annual / 12;
+            const monthlySavings = savings / 12;
+            
+            let years = 0;
+            if (savings > 0) {
+                const numerator = Math.log( (fiNumber * r_monthly / monthlySavings) + 1 );
+                const denominator = Math.log(1 + r_monthly);
+                const months = numerator / denominator;
+                years = months / 12;
+            } else {
+                years = 999;
+            }
+
+            // Update DOM
+            document.getElementById('incomeDisplay').innerText = `$${income.toLocaleString()}`;
+            document.getElementById('spendingDisplay').innerText = `$${spending.toLocaleString()}`;
+            document.getElementById('savingsRateDisplay').innerText = `${savingsRate.toFixed(1)}%`;
+            document.getElementById('annualSavingsDisplay').innerText = `$${savings.toLocaleString()}`;
+            document.getElementById('fiNumberDisplay').innerText = `$${(fiNumber/1000).toFixed(0)}k`;
+            
+            document.getElementById('rateBar').style.width = `${savingsRate}%`;
+            
+            const yearsText = years > 100 ? "Never" : `${years.toFixed(1)} Years`;
+            document.getElementById('yearsDisplay').innerText = yearsText;
+            
+            if (years < 100) {
+                document.getElementById('ageDisplay').innerText = `Retire at Age ${(18 + years).toFixed(0)}`;
+            } else {
+                document.getElementById('ageDisplay').innerText = "Keep working...";
+            }
+        }
+
+        // --- DOM LOGIC: CHECKLIST TOGGLE ---
+        window.toggleCheck = function(element) {
+            const circle = element.querySelector('.check-circle');
+            const check = circle.querySelector('span');
+            
+            if (check.classList.contains('opacity-0')) {
+                // Check
+                check.classList.remove('opacity-0');
+                circle.classList.add('bg-emerald-50', 'border-emerald-500');
+                element.classList.add('bg-emerald-50');
+            } else {
+                // Uncheck
+                check.classList.add('opacity-0');
+                circle.classList.remove('bg-emerald-50', 'border-emerald-500');
+                element.classList.remove('bg-emerald-50');
+            }
+        };
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initCompoundChart();
+            initAllocationChart();
+            
+            // Listeners
+            incomeInput.addEventListener('input', updateCalculator);
+            spendingInput.addEventListener('input', updateCalculator);
+            
+            // Run once
+            updateCalculator();
+        });
+
+    </script>
+</body>
+</html>
